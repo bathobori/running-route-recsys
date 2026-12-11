@@ -21,7 +21,7 @@ import statistics as st
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "FitRec", "original")
+RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
 HR = os.path.join(RAW, "endomondoHR.json")
 PROPER = os.path.join(RAW, "endomondoHR_proper.json")
 META = os.path.join(RAW, "endomondoMeta.json")

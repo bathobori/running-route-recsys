@@ -1,15 +1,18 @@
-"""01_extract_meta.py
+"""02_extract_meta.py
 
-Extracted from docs/docs/dataset.md. Edit the guide and re-extract,
-or edit here and keep the guide in step.
+Streams endomondoMeta.json and keeps the scalar summary of every workout, so the
+500-element arrays never have to be parsed.
 
-    python src/01_extract_meta.py
+Reads  ../datasets/fitrec/original/endomondoMeta.json
+Writes data/meta.csv
+
+    python src/02_extract_meta.py [--limit N]
 """
 
 import ast, os, re, csv, argparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "FitRec", "original")
+RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
 DATA = os.path.join(ROOT, "data")
 SRC = os.path.join(RAW, "endomondoMeta.json")
 OUT = os.path.join(DATA, "meta.csv")

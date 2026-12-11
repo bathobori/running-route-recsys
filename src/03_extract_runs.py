@@ -1,9 +1,12 @@
-"""02_extract_runs.py
+"""03_extract_runs.py
 
-Extracted from docs/docs/dataset.md. Edit the guide and re-extract,
-or edit here and keep the guide in step.
+Streams endomondoHR.json, keeps the running workouts that survive the Meta-based junk
+filter, and resamples every trajectory to a fixed number of points.
 
-    python src/02_extract_runs.py
+Reads  ../datasets/fitrec/original/endomondoHR.json, and data/meta.csv from step 02
+Writes data/workouts.csv and data/trajectories.npy
+
+    python src/03_extract_runs.py [--limit N]
 """
 
 import os, re, ast, argparse
@@ -11,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "FitRec", "original")
+RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
 DATA = os.path.join(ROOT, "data")
 SRC = os.path.join(RAW, "endomondoHR.json")
 
@@ -88,7 +91,24 @@ with open(SRC, encoding="utf-8", errors="replace") as f:
         if len(rows) % 10000 == 0:
             print(f"  {len(rows)} kept ...", flush=True)
 
-pd.DataFrame(rows).to_csv(os.path.join(DATA, "workouts.csv"), index=False)
+# The two outputs are read together downstream, so neither is written until both are
+# known to be good — a half-written pair would silently misalign row i with trace i.
+assert len(rows) == len(trajs), f"{len(rows)} rows but {len(trajs)} trajectories"
+
+if not rows:
+    raise SystemExit(
+        "No runs survived the filters, so nothing was written.\n"
+        f"  running records read      : {seen}\n"
+        f"  allowed by the Meta filter: {len(allowed)}\n"
+        "  kept                      : 0\n"
+        "\n"
+        "With a small --limit this is expected: the limit counts running records before\n"
+        f"the Meta filter, and a run is dropped unless it has at least {N_POINTS} points\n"
+        f"and {MIN_DISTINCT_TS} distinct timestamps. Raise --limit, and make sure\n"
+        "data/meta.csv was built with a --limit at least as large."
+    )
+
 arr = np.stack(trajs)
+pd.DataFrame(rows).to_csv(os.path.join(DATA, "workouts.csv"), index=False)
 np.save(os.path.join(DATA, "trajectories.npy"), arr)
 print(f"DONE: {len(rows)} runs, trajectories shape={arr.shape}")

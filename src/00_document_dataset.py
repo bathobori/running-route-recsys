@@ -24,7 +24,7 @@ import collections
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "FitRec", "original")
+RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
 SAMPLES = os.path.join(ROOT, "samples")
 SAMPLE_ROWS = 200
 

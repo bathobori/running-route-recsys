@@ -49,7 +49,7 @@ docs/       short notes: dataset reference, findings, figure catalogue
 ## Running it
 
 Raw FitRec files (~21 GB) are not in the repository; they sit beside it at
-`../FitRec/original/`.
+`../datasets/fitrec/original/`.
 
 ```bash
 pip install pandas numpy scipy scikit-learn matplotlib reverse_geocoder implicit
