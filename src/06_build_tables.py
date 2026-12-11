@@ -1,9 +1,11 @@
-"""05_build_tables.py
+"""06_build_tables.py
 
-Extracted from docs/docs/dataset.md. Edit the guide and re-extract,
-or edit here and keep the guide in step.
+Builds the three tables the benchmark consumes from the per-workout table.
 
-    python src/05_build_tables.py
+Reads  data/workouts.csv
+Writes data/interactions.csv, data/routes.csv, data/users.csv
+
+    python src/06_build_tables.py
 """
 
 import os

@@ -1,9 +1,10 @@
-"""03_geocode.py
+"""04_geocode.py
 
-Extracted from docs/docs/dataset.md. Edit the guide and re-extract,
-or edit here and keep the guide in step.
+Reverse geocodes each run's start point and adds the city and country columns in place.
 
-    python src/03_geocode.py
+Reads and rewrites data/workouts.csv
+
+    python src/04_geocode.py
 """
 
 import os

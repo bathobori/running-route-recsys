@@ -1,4 +1,4 @@
-"""06_analyse_sharing.py
+"""07_analyse_sharing.py
 
 Measures whether FitRec route data can support collaborative filtering at all.
 
@@ -14,7 +14,7 @@ dominated by the long tail of singleton routes.
 Reads  data/workouts.csv  (produced by steps 02 and 03)
 Writes sharing_analysis.json and prints a readable report.
 
-    python src/06_analyse_sharing.py
+    python src/07_analyse_sharing.py
 """
 
 import json

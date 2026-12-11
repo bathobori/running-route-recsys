@@ -1,9 +1,12 @@
-"""04_route_identity.py
+"""05_route_identity.py
 
-Extracted from docs/docs/dataset.md. Edit the guide and re-extract,
-or edit here and keep the guide in step.
+Assigns a route_id by matching start cell, end cell and distance bucket, so that similar
+GPS traces collapse onto one item. Reports the resulting sharing and writes nothing
+unless --save is given.
 
-    python src/04_route_identity.py
+Reads data/workouts.csv, and rewrites it only with --save
+
+    python src/05_route_identity.py [--cell-m M] [--dist-bucket KM] [--save]
 """
 
 import os, math, argparse

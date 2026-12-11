@@ -1,8 +1,8 @@
-"""07_cf_benchmark.py
+"""08_benchmark_cf.py
 
 Does collaborative filtering beat a popularity baseline on a restricted market?
 
-06_analyse_sharing.py showed that globally almost no two users share a route. The obvious
+07_analyse_sharing.py showed that globally almost no two users share a route. The obvious
 fallback is to restrict the study to the one place dense enough to try — Copenhagen. This
 script runs that fallback end to end so the answer is measured rather than argued.
 
@@ -20,7 +20,7 @@ no model can score above this. It is usually the most informative number here.
 Reads  data/workouts.csv
 Writes cf_benchmark.json
 
-    python src/07_cf_benchmark.py
+    python src/08_benchmark_cf.py
 """
 
 import json
