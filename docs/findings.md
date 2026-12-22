@@ -16,7 +16,7 @@ now been, end to end, and the limit is quantified.
 
 FitRec stores unique GPS traces, not routes, so similar traces have to be collapsed onto a
 shared route id before collaborative filtering is possible. Swept over five grid resolutions
-and four key definitions:
+and four key definitions, with a 0.5 km distance bucket throughout:
 
 | Grid cell | Routes | Mean users/route | Interaction coverage |
 |---|---|---|---|
@@ -54,7 +54,9 @@ gathers area faster, so coverage falls from 36.4% at 10 km to 26.4% at 35 km.
 
 ## 3 — On the densest market, counting wins
 
-Copenhagen, 61 evaluable users, leave-one-out, full ranking:
+Copenhagen, 61 evaluable users, leave-one-out, full ranking. A route here is a 1 km start
+cell, a 1 km end cell and a 1 km distance bucket — a coarser bucket than the sweep above,
+which is why the two sets of route counts differ:
 
 | Model | HR@10 | NDCG@10 |
 |---|---|---|

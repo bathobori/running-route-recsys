@@ -17,7 +17,7 @@ The baseline nobody in this literature had established has now been measured end
 | | |
 |---|---|
 | Clean running workouts | 108,853 from 854 users |
-| Routes run by exactly one person | 96.6% |
+| Routes run by exactly one person | 97.1% at a 1 km grid |
 | Workouts on a route ≥2 users ran | 7.3% at a 1 km grid, 11.8% at 2 km |
 | Cities with a single user | 76% of 4,951 |
 | Best model on the densest market | MostPopular, ahead of BPR, ALS, SVD, ItemKNN |

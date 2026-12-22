@@ -26,7 +26,7 @@ in the thesis text, not on the figure.
 | File | Plots | Relevant to |
 |---|---|---|
 | `b1_coverage_vs_grid` | interaction coverage at 100 m – 2 km grid cells | 3.0% → 11.8% across a 20× range |
-| `b2_users_per_route` | distinct users per route | 96.6% of routes have one user |
+| `b2_users_per_route` | distinct users per route | 97.1% of routes have one user |
 | `b3_coverage_by_key` | coverage under four matching rules | the effect of loosening the definition |
 | `b4_city_dispersion` | cities bucketed by user count | 76% of 4,951 cities have one user |
 | `b5_top_cities` | top cities by distinct user count | Copenhagen 89, Aarhus 47 |
