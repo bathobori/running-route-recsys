@@ -26,3 +26,7 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Explanatory walkthroughs — they describe the repository, they are not part of it
+WALKTHROUGH.md
+WALKTHROUGH.hu.md
