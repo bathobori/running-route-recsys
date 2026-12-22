@@ -33,12 +33,20 @@ map-matching — so that partial overlap between runners counts. See
 ## Layout
 
 ```
-src/        every step, numbered in the order it runs
-results/    measured numbers as JSON, and 18 figures generated from them
-samples/    openable extracts of the raw FitRec files
-data/       processed tables — generated, not tracked
-docs/       short notes: dataset reference, findings, figure catalogue
+src/            every step, numbered in the order it runs
+  common/       what no research direction may change: paths, geo, evaluation protocol,
+                figure style — shared so that two directions' scores stay comparable
+  items/        the one thing a direction does change: what counts as an item
+results/        measured numbers as JSON, one folder per direction, plus the figures
+samples/        openable extracts of the raw FitRec files
+data/           processed tables — generated, not tracked
+docs/           short notes: dataset reference, findings, figure catalogue
 ```
+
+Each research direction is developed on its own branch and merged into `main` once it has
+measured numbers; the branch is kept afterwards as the record of what was tried. Which
+direction owns which script numbers, results folder and figure letters is in
+[CLAUDE.md](CLAUDE.md).
 
 | | |
 |---|---|
@@ -52,7 +60,7 @@ Raw FitRec files (~21 GB) are not in the repository; they sit beside it at
 `../datasets/fitrec/original/`.
 
 ```bash
-pip install pandas numpy scipy scikit-learn matplotlib reverse_geocoder implicit
+pip install -r requirements.txt
 python src/02_extract_meta.py      # then 03 .. 09, in order
 ```
 
@@ -65,9 +73,9 @@ python src/02_extract_meta.py      # then 03 .. 09, in order
 | `04_geocode.py` | adds city and country |
 | `05_route_identity.py` | assigns `route_id` (writes only with `--save`) |
 | `06_build_tables.py` | `interactions.csv`, `routes.csv`, `users.csv` |
-| `07_analyse_sharing.py` | sweeps route identity → `sharing_analysis.json` |
-| `08_benchmark_cf.py` | six models, leave-one-out → `cf_benchmark.json` |
-| `09_figures.py` | all 18 figures |
+| `07_analyse_sharing.py` | sweeps route identity → `baseline/sharing_analysis.json` |
+| `08_benchmark_cf.py` | six models, leave-one-out → `baseline/cf_benchmark.json` |
+| `09_figures.py` | the 18 `a`, `b` and `c` figures |
 
 Scripts resolve their own paths, so they run from any directory. Steps 02 and 03 take
 `--limit N` for a quick test. Every figure is generated from the files in `results/` — none
