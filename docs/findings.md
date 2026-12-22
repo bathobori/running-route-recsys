@@ -1,7 +1,7 @@
 # Findings
 
 Reproduce with `src/07_analyse_sharing.py` and `src/08_benchmark_cf.py`; numbers in
-[results/](../results/). Figures listed in [figures.md](figures.md).
+[results/baseline/](../results/baseline/). Figures listed in [figures.md](figures.md).
 
 ---
 
@@ -27,8 +27,8 @@ and four key definitions:
 | 2000 m | 45,786 | 1.07 | 11.8% |
 
 **Twentyfold coarsening moves the mean from 1.01 to 1.07.** At 2 km the cell is larger than
-most of the parks people run in, so the parameter space is exhausted. 96.6% of routes were
-run by exactly one person.
+most of the parks people run in, so the parameter space is exhausted. Even at that
+resolution 95.4% of routes were run by exactly one person.
 
 Loosening what must match helps but costs meaning — at "same start cell only" coverage
 reaches 25.2%, but the item is then a neighbourhood, not a route.
@@ -59,7 +59,7 @@ Copenhagen, 61 evaluable users, leave-one-out, full ranking:
 | Model | HR@10 | NDCG@10 |
 |---|---|---|
 | **MostPopular** | **0.377** | 0.218 |
-| BPR | 0.328 | 0.181 |
+| BPR | 0.344 | 0.199 |
 | ALS | 0.115 | 0.044 |
 | SVD | 0.082 | 0.031 |
 | ItemKNN | 0.033 | 0.019 |
@@ -67,15 +67,19 @@ Copenhagen, 61 evaluable users, leave-one-out, full ranking:
 
 Three things follow.
 
-**The popularity baseline wins** — in four of six configurations tested, and the two where BPR
-leads are within one or two users at this sample size. Note that MostPopular applies the same
-score row to every user: no personalisation at all.
+**Counting is not beaten, but it is not clearly ahead either.** Across the six market and
+grid configurations, MostPopular leads in three, BPR in one, and two are exact ties on
+HR@10. In the headline market the gap between them is 0.0327 — two users out of 61, and
+smaller than BPR's own run-to-run spread (see Known limitations). The defensible claim is
+that **the two are indistinguishable here**, and that a model with no personalisation
+whatsoever is among the best, which is the point.
 
 **SVD, the originally planned method, reaches about a fifth of the baseline.** A direct,
 measured case for not using it.
 
 **BPR is four times better than SVD** and is the best of the collaborative filtering models.
-Preferring it over SVD was the right call; it still does not beat counting.
+Preferring it over SVD was the right call. The separation that is real is not MostPopular
+over BPR; it is both of them over ALS, SVD and ItemKNN.
 
 ## 4 — The ceiling explains why
 
@@ -125,7 +129,15 @@ a route definition already shown to have a low ceiling would be premature.
 ## Known limitations
 
 **Test sets are small**, 61 to 104 users, so only large gaps are meaningful. MostPopular over
-SVD is large; BPR over MostPopular in two configurations is one or two users.
+SVD is large; the gap between MostPopular and BPR is one or two users either way.
+
+**BPR's training is noisy at this scale.** Five runs of identical code, same seed, gave
+HR@10 between 0.3115 and 0.3443 on the headline market — a spread of 0.033, which is as
+large as its distance to MostPopular. The cause is implicit's HOGWILD parallel SGD, whose
+update order follows thread scheduling; `common/protocol.py` now pins it to one thread so
+the reported number is at least reproducible. Reproducible is not the same as precise: the
+underlying variance is real, and any claim that one of these two models beats the other
+would be reading noise.
 
 **No hyperparameter tuning** — partly deliberate, since RQ1 asks for an un-optimised
 benchmark, but the gap is wide enough that tuning would not close it.
