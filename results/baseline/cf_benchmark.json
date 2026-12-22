@@ -1,6 +1,7 @@
 {
-  "generated_utc": "2026-10-25 10:16:59",
-  "generated_by": "database/scripts/07_cf_benchmark.py",
+  "generated_utc": "2026-12-18 10:07:07",
+  "generated_by": "src/08_benchmark_cf.py",
+  "direction": "whole_route",
   "protocol": {
     "split": "leave-one-out on each user's most recent unique (user, route) pair",
     "ranking": "full ranking over all routes the user has not already run",
@@ -31,8 +32,8 @@
           "NDCG@10": 0.0443
         },
         "BPR": {
-          "HR@10": 0.3279,
-          "NDCG@10": 0.1805
+          "HR@10": 0.3443,
+          "NDCG@10": 0.1993
         },
         "SVD": {
           "HR@10": 0.082,
@@ -64,8 +65,8 @@
           "NDCG@10": 0.0918
         },
         "BPR": {
-          "HR@10": 0.4333,
-          "NDCG@10": 0.2836
+          "HR@10": 0.4167,
+          "NDCG@10": 0.2375
         },
         "SVD": {
           "HR@10": 0.1333,
@@ -97,8 +98,8 @@
           "NDCG@10": 0.0491
         },
         "BPR": {
-          "HR@10": 0.2174,
-          "NDCG@10": 0.1364
+          "HR@10": 0.2391,
+          "NDCG@10": 0.1523
         },
         "SVD": {
           "HR@10": 0.087,
@@ -130,8 +131,8 @@
           "NDCG@10": 0.0797
         },
         "BPR": {
-          "HR@10": 0.1868,
-          "NDCG@10": 0.1258
+          "HR@10": 0.1978,
+          "NDCG@10": 0.1262
         },
         "SVD": {
           "HR@10": 0.1538,
@@ -163,8 +164,8 @@
           "NDCG@10": 0.054
         },
         "BPR": {
-          "HR@10": 0.1538,
-          "NDCG@10": 0.0826
+          "HR@10": 0.1635,
+          "NDCG@10": 0.0901
         },
         "SVD": {
           "HR@10": 0.0865,
@@ -196,8 +197,8 @@
           "NDCG@10": 0.0357
         },
         "BPR": {
-          "HR@10": 0.1765,
-          "NDCG@10": 0.1077
+          "HR@10": 0.1569,
+          "NDCG@10": 0.1018
         },
         "SVD": {
           "HR@10": 0.0686,
