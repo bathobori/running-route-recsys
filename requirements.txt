@@ -1,0 +1,16 @@
+# Versions this repository's measured results were produced with, on Python 3.12.
+#
+# numpy is pinned. pyarrow needs numpy >= 2.0, so pinning it here is what keeps Parquet
+# out of the pipeline and every table in CSV — see CLAUDE.md.
+#
+# A direction that needs heavier dependencies brings its own file on its own branch
+# (requirements-segments.txt for map-matching), so an install that breaks the pin cannot
+# break main.
+
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+reverse_geocoder==1.5.1
+implicit==0.7.3
