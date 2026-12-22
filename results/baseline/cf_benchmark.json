@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18 10:07:07",
+  "generated_utc": "2026-12-22 20:54:32",
   "generated_by": "src/08_benchmark_cf.py",
   "direction": "whole_route",
   "protocol": {
@@ -9,6 +9,11 @@
   },
   "markets": {
     "Copenhagen city label / 1000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 1000,
+        "distance_bucket_km": 1.0
+      },
       "users": 61,
       "routes": 356,
       "unique_pairs": 585,
@@ -42,6 +47,11 @@
       }
     },
     "Copenhagen city label / 2000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 2000,
+        "distance_bucket_km": 1.0
+      },
       "users": 60,
       "routes": 253,
       "unique_pairs": 545,
@@ -75,6 +85,11 @@
       }
     },
     "Copenhagen 10 km radius / 1000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 1000,
+        "distance_bucket_km": 1.0
+      },
       "users": 92,
       "routes": 1468,
       "unique_pairs": 1928,
@@ -108,6 +123,11 @@
       }
     },
     "Copenhagen 10 km radius / 2000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 2000,
+        "distance_bucket_km": 1.0
+      },
       "users": 91,
       "routes": 952,
       "unique_pairs": 1662,
@@ -141,6 +161,11 @@
       }
     },
     "Copenhagen 20 km radius / 1000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 1000,
+        "distance_bucket_km": 1.0
+      },
       "users": 104,
       "routes": 2198,
       "unique_pairs": 2742,
@@ -174,6 +199,11 @@
       }
     },
     "Copenhagen 20 km radius / 2000 m cells": {
+      "item_definition": {
+        "item": "whole route (start cell, end cell, distance bucket)",
+        "cell_m": 2000,
+        "distance_bucket_km": 1.0
+      },
       "users": 102,
       "routes": 1543,
       "unique_pairs": 2370,

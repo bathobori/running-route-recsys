@@ -13,6 +13,9 @@ It also reports the **ceiling**: the share of test items that appear anywhere in
 training data. A test item nobody else ever ran cannot be retrieved by any algorithm, so
 no model can score above this. It is usually the most informative number here.
 
+Every market entry records the item definition it was measured with, so a later direction
+can tell at a glance whether its own numbers are comparable.
+
 Reads  data/workouts.csv
 Writes results/baseline/cf_benchmark.json
 
@@ -69,7 +72,8 @@ def main():
     for label, frame in markets.items():
         for cell_m in [1000, 2000]:
             def items_of(f, cell_m=cell_m):
-                return whole_route.items_of(f, cell_m=cell_m, bucket_km=1.0)
+                return whole_route.items_of(f, cell_m=cell_m,
+                                            bucket_km=whole_route.BUCKET_KM)
 
             X, test_item, users, items, n_pairs = build_split(frame, items_of)
             if len(test_item) < 20:
@@ -84,6 +88,7 @@ def main():
                   f"  <- no model can beat this")
 
             entry = {
+                "item_definition": whole_route.params(cell_m=cell_m),
                 "users": int(X.shape[0]), "routes": int(X.shape[1]),
                 "unique_pairs": int(n_pairs), "test_cases": int(len(test_item)),
                 "ceiling_HR": round(reachable, 4), "results": {},
