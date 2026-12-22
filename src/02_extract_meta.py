@@ -11,11 +11,14 @@ Writes data/meta.csv
 
 import ast, os, re, csv, argparse
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
-DATA = os.path.join(ROOT, "data")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+
+RAW, DATA = paths.RAW, paths.DATA
 SRC = os.path.join(RAW, "endomondoMeta.json")
-OUT = os.path.join(DATA, "meta.csv")
+OUT = paths.META
 
 NUM = ["id", "userId", "distance", "duration", "calories", "ascent", "descent"]
 RE_NUM = {k: re.compile(rf"'{k}':\s*([^,}}]+)") for k in NUM}

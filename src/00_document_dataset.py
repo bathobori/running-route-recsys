@@ -1,18 +1,21 @@
-"""
+"""00_document_dataset.py
+
 Builds the human-readable documentation samples for the three FitRec files.
 
-Reads each raw file exactly once and produces, under :
-  samples/<name>_sample.csv       200 records spread evenly across the file
-  samples/<name>_one_record.txt   one full record, pretty-printed
-  samples/<name>_one_workout.csv  that same record unrolled, one row per point
-  dataset_stats.json               every number quoted in the .md dossiers
+Reads  ../datasets/fitrec/original/*.json, each exactly once
+Writes samples/<name>_sample.csv       200 records spread evenly across the file
+       samples/<name>_one_record.txt   one full record, pretty-printed
+       samples/<name>_one_workout.csv  that same record unrolled, one row per point
+       results/dataset_stats.json      every number quoted in the .md dossiers
+
+results/dataset_stats.json sits at the top of results/ rather than in a direction's
+folder, because it describes the raw dataset and not any one research direction.
 
 The one_record and one_workout files of a given dataset describe the SAME
 workout on purpose, so they read as a matched pair: the stored form, and the
 same thing with its arrays laid out vertically.
 
-Paths are resolved from this file's location, so it runs from anywhere:
-    python src/build_data_docs.py
+    python src/00_document_dataset.py
 """
 
 import ast
@@ -23,9 +26,12 @@ import re
 import collections
 from datetime import datetime, timezone
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
-SAMPLES = os.path.join(ROOT, "samples")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+
+RAW, SAMPLES = paths.RAW, paths.SAMPLES
 SAMPLE_ROWS = 200
 
 # Record counts established earlier; used to spread the sample across the whole
@@ -340,12 +346,12 @@ def main():
 
     payload = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
-        "generated_by": "src/build_data_docs.py",
+        "generated_by": "src/00_document_dataset.py",
         "sample_rows_per_file": SAMPLE_ROWS,
         "files": results,
         "id_overlaps": overlaps,
     }
-    out = os.path.join(ROOT, "results", "dataset_stats.json")
+    out = os.path.join(paths.RESULTS, "dataset_stats.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
     print(f"\n-> {out}")

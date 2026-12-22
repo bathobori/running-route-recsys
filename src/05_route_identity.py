@@ -9,11 +9,14 @@ Reads data/workouts.csv, and rewrites it only with --save
     python src/05_route_identity.py [--cell-m M] [--dist-bucket KM] [--save]
 """
 
-import os, math, argparse
-import pandas as pd
+import argparse
+import os
+import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "data", "workouts.csv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+from common.geo import route_ids
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cell-m", type=float, default=200)        # grid cell in metres
@@ -21,19 +24,8 @@ ap.add_argument("--dist-bucket", type=float, default=0.5)   # distance bucket in
 ap.add_argument("--save", action="store_true")              # only this writes to disk
 args = ap.parse_args()
 
-df = pd.read_csv(PATH)
-DEG = args.cell_m / 111_320.0        # one degree of latitude is about 111.32 km
-
-def cell(lat, lon):
-    """Grid cell. Longitude degrees are corrected for latitude."""
-    f = max(math.cos(math.radians(lat)), 0.01)
-    return (round(lat / DEG), round(lon / (DEG / f)))
-
-keys = [(cell(r.start_lat, r.start_lon),
-         cell(r.end_lat, r.end_lon),
-         round(r.distance_km / args.dist_bucket))
-        for r in df.itertuples()]
-df["route_id"] = pd.factorize(pd.Series(keys, dtype="object"))[0]
+df = paths.load_workouts()
+df["route_id"] = route_ids(df, args.cell_m, args.dist_bucket)
 
 g = df.groupby("route_id").agg(n_workouts=("workout_id", "size"),
                                n_users=("user_id", "nunique"))
@@ -44,5 +36,5 @@ print(f"  >=2 users     : {(g.n_users >= 2).sum()} routes "
       f"({100*(g.n_users >= 2).mean():.1f}%)")
 
 if args.save:
-    df.to_csv(PATH, index=False)
+    df.to_csv(paths.WORKOUTS, index=False)
     print("  saved.")

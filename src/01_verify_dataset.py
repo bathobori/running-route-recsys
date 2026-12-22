@@ -1,5 +1,7 @@
-"""
-Reproduces the findings documented in docs/data/:
+"""01_verify_dataset.py
+
+Proves three non-obvious claims about the raw files, each of which the published FitRec
+documentation either gets wrong or leaves out:
 
   1. What endomondoHR_proper actually filters on — sampling density, not heart-rate
      quality.
@@ -9,19 +11,25 @@ Reproduces the findings documented in docs/data/:
 All three are sample-based by design: each uses a few hundred records, which is enough for
 effects this large and avoids another full pass over 21 GB.
 
-Paths are resolved from this file's location, so it runs from anywhere:
-    python src/verify_findings.py
+Reads  ../datasets/fitrec/original/*.json
+Writes nothing — it prints a report. The conclusions are written up in docs/dataset.md.
+
+    python src/01_verify_dataset.py
 """
 
 import ast
-import math
 import os
 import re
 import statistics as st
 from datetime import datetime, timezone
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+from common.geo import haversine_km
+
+RAW = paths.RAW
 HR = os.path.join(RAW, "endomondoHR.json")
 PROPER = os.path.join(RAW, "endomondoHR_proper.json")
 META = os.path.join(RAW, "endomondoMeta.json")
@@ -126,14 +134,6 @@ def finding_2():
         months = sorted(by_month[off])
         print(f"   {off:+5.1f} h : {offsets[off]:4d} records   months seen: {months}")
     print("\n   -> whole-hour offsets, and the split follows daylight saving time\n")
-
-
-def haversine_km(lat1, lon1, lat2, lon2):
-    r = 6371.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
-    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(h))
 
 
 def finding_3():

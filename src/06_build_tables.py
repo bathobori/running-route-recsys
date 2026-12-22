@@ -11,8 +11,12 @@ Writes data/interactions.csv, data/routes.csv, data/users.csv
 import os
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "data")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+
+DATA = paths.DATA
 
 df = pd.read_csv(os.path.join(DATA, "workouts.csv"))
 mode = lambda s: s.mode().iat[0] if len(s.mode()) else None

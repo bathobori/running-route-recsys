@@ -12,21 +12,24 @@ a route at least two users ran. Mean users-per-route is reported too, but it is
 dominated by the long tail of singleton routes.
 
 Reads  data/workouts.csv  (produced by steps 02 and 03)
-Writes sharing_analysis.json and prints a readable report.
+Writes results/baseline/sharing_analysis.json and prints a readable report.
 
     python src/07_analyse_sharing.py
 """
 
 import json
-import math
 import os
+import sys
 from datetime import datetime, timezone
 
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORKOUTS = os.path.join(ROOT, "data", "workouts.csv")
-OUT = os.path.join(ROOT, "results", "sharing_analysis.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+from common.geo import grid, haversine_km
+
+OUT = os.path.join(paths.direction("baseline"), "sharing_analysis.json")
 
 # Rough city centres, used to test radius-based markets against city labels.
 CENTRES = {
@@ -34,26 +37,6 @@ CENTRES = {
     "Aarhus": (56.1629, 10.2039),
     "Aalborg": (57.0488, 9.9217),
 }
-
-
-def haversine_km(lat1, lon1, lat2, lon2):
-    r = 6371.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
-    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(h))
-
-
-def grid(frame, cell_m):
-    """Round start and end points onto a metric grid, correcting longitude for latitude."""
-    deg = cell_m / 111_320.0
-
-    def cell(lat, lon):
-        f = max(math.cos(math.radians(lat)), 0.01)
-        return (round(lat / deg), round(lon / (deg / f)))
-
-    return ([cell(a, b) for a, b in zip(frame.start_lat, frame.start_lon)],
-            [cell(a, b) for a, b in zip(frame.end_lat, frame.end_lon)])
 
 
 def measure(frame, cell_m, bucket_km, key="start+end+dist"):
@@ -86,11 +69,11 @@ def measure(frame, cell_m, bucket_km, key="start+end+dist"):
 
 
 def main():
-    df = pd.read_csv(WORKOUTS)
+    df = paths.load_workouts()
     print(f"{len(df):,} workouts, {df.user_id.nunique()} users\n")
     report = {
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
-        "generated_by": "src/06_analyse_sharing.py",
+        "generated_by": "src/07_analyse_sharing.py",
         "source_workouts": int(len(df)),
         "source_users": int(df.user_id.nunique()),
     }

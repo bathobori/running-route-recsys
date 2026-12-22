@@ -5,14 +5,14 @@ Renders every figure in results/figures/.
 Figures are generated from the committed result files and the processed tables, never from
 numbers typed by hand, so a figure cannot disagree with the analysis it illustrates.
 
-Groups
+Groups — one letter per research direction, so a figure's name says where it belongs.
   a*  what the dataset looks like
   b*  route identity and how much sharing it produces
   c*  model benchmark against baselines
 
-Reads  results/sharing_analysis.json, results/cf_benchmark.json,
+Reads  results/baseline/sharing_analysis.json, results/baseline/cf_benchmark.json,
        data/workouts.csv, data/trajectories.npy, samples/endomondoHR_one_workout.csv
-Writes results/figures/*.png
+Writes results/figures/a*.png, b*.png, c*.png
 
     python src/09_figures.py
 """
@@ -20,78 +20,19 @@ Writes results/figures/*.png
 import json
 import math
 import os
+import sys
 from datetime import datetime, timezone
 
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import LinearSegmentedColormap
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIGURES = os.path.join(ROOT, "results", "figures")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
 
-# Validated palette: chart chrome plus two categorical slots.
-SURFACE, INK, INK_2, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#898781"
-GRID, AXIS = "#e1e0d9", "#c3c2b7"
-S1, S2 = "#2a78d6", "#eb6834"
-DIM = "#c9d7ea"
-RAMP = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
-BLUES = LinearSegmentedColormap.from_list("blues", RAMP)
-
-
-def style():
-    plt.rcParams.update({
-        "figure.facecolor": SURFACE, "axes.facecolor": SURFACE,
-        "savefig.facecolor": SURFACE,
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Segoe UI", "DejaVu Sans", "Arial"],
-        "font.size": 11, "text.color": INK, "axes.labelcolor": INK_2,
-        "axes.edgecolor": AXIS, "axes.linewidth": 0.8,
-        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8,
-        "grid.linestyle": "-",
-        "xtick.color": MUTED, "ytick.color": MUTED,
-        "xtick.labelsize": 10, "ytick.labelsize": 10,
-        "legend.frameon": False,
-    })
-
-
-def finish(ax, title, subtitle=None, xlabel=None, ylabel=None):
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    ax.set_axisbelow(True)
-    ax.set_title(title, color=INK, fontsize=13.5, fontweight="semibold",
-                 loc="left", pad=30 if subtitle else 12)
-    if subtitle:
-        # offset in points, not axes fraction, so it clears the title at any figure size
-        ax.annotate(subtitle, xy=(0, 1), xycoords="axes fraction",
-                    xytext=(0, 8), textcoords="offset points",
-                    color=INK_2, fontsize=10.5, va="bottom", ha="left")
-    if xlabel:
-        ax.set_xlabel(xlabel, fontsize=10.5, labelpad=8)
-    if ylabel:
-        ax.set_ylabel(ylabel, fontsize=10.5, labelpad=8)
-
-
-def save(fig, name):
-    os.makedirs(FIGURES, exist_ok=True)
-    fig.savefig(os.path.join(FIGURES, name), dpi=160, bbox_inches="tight")
-    plt.close(fig)
-    print(f"  -> results/figures/{name}")
-
-
-def route_ids(frame, cell_m, bucket_km):
-    deg = cell_m / 111_320.0
-
-    def cell(lat, lon):
-        f = max(math.cos(math.radians(lat)), 0.01)
-        return (round(lat / deg), round(lon / (deg / f)))
-
-    keys = list(zip([cell(a, b) for a, b in zip(frame.start_lat, frame.start_lon)],
-                    [cell(a, b) for a, b in zip(frame.end_lat, frame.end_lon)],
-                    (frame.distance_km / bucket_km).round()))
-    return pd.factorize(pd.Series(keys, dtype="object"))[0]
+from common import paths
+from common.figstyle import (AXIS, BLUES, DIM, INK, INK_2, MUTED, S1, S2, SURFACE,
+                             finish, save, style)
+from common.geo import route_ids
 
 
 # ============================================================ a — the dataset
@@ -202,7 +143,7 @@ def a4_temporal(df):
 
 
 def a5_example_trajectory():
-    path = os.path.join(ROOT, "samples", "endomondoHR_one_workout.csv")
+    path = os.path.join(paths.SAMPLES, "endomondoHR_one_workout.csv")
     w = pd.read_csv(path, encoding="utf-8-sig")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6),
                                    gridspec_kw={"width_ratios": [1, 1.3]})
@@ -404,7 +345,7 @@ def b7_radius_effect(sharing):
 
 def b8_overlaid_routes(df):
     """Copenhagen trajectories drawn on top of each other."""
-    traj = np.load(os.path.join(ROOT, "data", "trajectories.npy"), mmap_mode="r")
+    traj = np.load(paths.TRAJECTORIES, mmap_mode="r")
     idx = df.index[(df.city == "Copenhagen")][:400]
     fig, ax = plt.subplots(figsize=(7.5, 7))
     for i in idx:
@@ -526,10 +467,11 @@ def c4_ceiling(bench):
 
 def main():
     style()
-    res = os.path.join(ROOT, "results")
-    sharing = json.load(open(os.path.join(res, "sharing_analysis.json"), encoding="utf-8"))
-    bench = json.load(open(os.path.join(res, "cf_benchmark.json"), encoding="utf-8"))
-    df = pd.read_csv(os.path.join(ROOT, "data", "workouts.csv"))
+    baseline = paths.direction("baseline")
+    sharing = json.load(open(os.path.join(baseline, "sharing_analysis.json"),
+                             encoding="utf-8"))
+    bench = json.load(open(os.path.join(baseline, "cf_benchmark.json"), encoding="utf-8"))
+    df = paths.load_workouts()
 
     print("rendering figures ...")
     a1_countries_gender(df)

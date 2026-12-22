@@ -11,8 +11,12 @@ import os
 import pandas as pd
 import reverse_geocoder as rg
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(ROOT, "data", "workouts.csv")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+
+PATH = paths.WORKOUTS
 
 
 def main():

@@ -13,9 +13,12 @@ import os, re, ast, argparse
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAW = os.path.join(os.path.dirname(ROOT), "datasets", "fitrec", "original")
-DATA = os.path.join(ROOT, "data")
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # `common` under python -P
+
+from common import paths
+
+RAW, DATA = paths.RAW, paths.DATA
 SRC = os.path.join(RAW, "endomondoHR.json")
 
 N_POINTS = 100          # resample every trajectory to this many points
