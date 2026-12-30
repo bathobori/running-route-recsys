@@ -1,7 +1,9 @@
 # Findings
 
-Reproduce with `src/07_analyse_sharing.py` and `src/08_benchmark_cf.py`; numbers in
-[results/baseline/](../results/baseline/). Figures listed in [figures.md](figures.md).
+Sections 1-4 (whole route) reproduce with `src/07_analyse_sharing.py` and
+`src/08_benchmark_cf.py`, numbers in [results/baseline/](../results/baseline/). Section 5
+(bag of cells) reproduces with `src/10` to `src/13`, numbers in
+[results/cells/](../results/cells/). Figures listed in [figures.md](figures.md).
 
 ---
 
@@ -99,6 +101,67 @@ hard upper bound.
 
 ---
 
+## 5 — Grid cells as items: sharing rises, recommendation does not
+
+Here a run is the unordered set of 200 m grid cells its trace crosses. Collaborative
+filtering is trained on `user x cell`, but whole routes are still what gets ranked, on the
+same test cases and candidates as section 3.
+
+### Loops
+
+82.9% of runs end within 10% of their distance from where they started, and the median
+start-end gap is 66 m (Copenhagen: 76.1%, 94 m). The end cell of the whole-route item mostly
+repeats the start cell (`d1`).
+
+### Coverage
+
+| Interaction coverage | Whole route (1 km cells, 1 km buckets) | 200 m cells |
+|---|---|---|
+| Copenhagen, 89 users | 58.9% | **94.9%** |
+| All data, 854 users | 8.7% | 34.2% |
+
+In Copenhagen the median run has all of its cells shared, and the figure barely depends on
+cell size (93.3% at 100 m, 97.9% at 1 km). Across all data it stays low: **a smaller item
+helps within a market and does not remove geographic dispersion** (`d2`, `d3`).
+
+### Ranking routes from cell scores
+
+A cell model scores cells, so a rule is needed to score a route. Six were fixed before any of
+them was compared. Copenhagen, 61 test cases, route profiles built from training runs only,
+best of five models per cell of the table; the best whole-route model is at **0.377**.
+
+| Route score | HR@10 | HR@10, IDF |
+|---|---|---|
+| mean cell score | 0.082 | 0.098 |
+| sum of cell scores | 0.262 | 0.262 |
+| cosine with the route profile | 0.279 | 0.344 |
+| mean cell score + route popularity | 0.377 | 0.344 |
+
+- **No rule clearly beats the whole-route baseline.** At 200 m the best one ties it, by adding
+  route popularity, which is what the baseline already counts. At 500 m the same rule reaches
+  0.393, one test case above, well within noise (95% CI of the difference -0.033 to +0.066).
+- **The rule matters as much as the item.** Mean scoring alone would suggest that cells fail
+  badly (`d5`); sum and cosine close most of that gap (`d6`).
+- **No sign of useful personalisation.** Under sum and cosine the best cell model is
+  MostPopular.
+
+The two distance-filtered rules are not informative. Only 13 of the 61 test routes lie within
+25% of the user's median training distance, so the filter also collapses the whole-route
+baseline, from 0.377 to 0.082 (`d8`). The held-out route is each user's latest *new* one, and
+these tend to be of an unusual length.
+
+### The ceiling
+
+With profiles from training runs, a route nobody else ran still has no profile, so the 67%
+ceiling of section 4 is unchanged. It disappears only if the geometry of every candidate
+route is assumed known. That is reasonable for a deployed recommender, but for a route run
+only by the test user the profile is then the held-out trace itself. Under this assumption
+and mean scoring, the 20 km market reaches 0.231 against 0.164 for the best whole-route
+model; against whole-route MostPopular (0.144) the difference is not significant (95% CI
+-0.029 to +0.193), and it is one of many variants (`d7`).
+
+---
+
 ## Where this goes next
 
 Two causes combine, and only one is open to change.
@@ -112,15 +175,15 @@ Two people running the same stretch of riverside path from different streets, ov
 distances, currently share nothing. `b8_overlaid_routes` shows this directly: Copenhagen runs
 form clearly shared corridors, while complete end-to-end routes rarely coincide.
 
-**The natural refinement is a smaller item.** Map-matching the traces onto the OpenStreetMap
-network and treating each traversed **segment** as the item makes partial overlap count. Since
-a segment occurs far more often than a whole route, it raises the ceiling directly — the one
-quantity bounding everything above.
+**A smaller item was the natural refinement, and grid cells have now tested its cheap form**
+(section 5): sharing rises sharply within a market, ranking accuracy does not. Higher
+coverage on its own is therefore not a reason to expect better recommendations.
 
-OSM already stores the network split at intersections, each segment carrying a stable id and
-tags such as `lit`, `surface` and `highway`. Those tags are also what a safety- or
-comfort-oriented extension would need, which makes this the one direction that serves RQ2 as
-well.
+Map-matching the traces onto the OpenStreetMap network and treating each traversed
+**segment** as the item remains open. OSM already stores the network split at intersections,
+each segment carrying a stable id and tags such as `lit`, `surface` and `highway`. Those tags
+are what a safety- or comfort-oriented extension would need. The case for segments now rests
+on what they describe, more than on the sharing they add.
 
 It introduces a design question of its own: if the item is a segment, a recommendation still
 has to be a runnable route, so reconstructing one from scored segments is an open step.
@@ -144,7 +207,13 @@ would be reading noise.
 **No hyperparameter tuning** — partly deliberate, since RQ1 asks for an un-optimised
 benchmark, but the gap is wide enough that tuning would not close it.
 
-**A single split, no confidence intervals.** Bootstrapping or several seeds would quantify the
-uncertainty.
+**A single split.** Section 5 reports paired bootstrap intervals against the baseline, not
+corrected for the number of variants; sections 3 and 4 have none.
+
+**Traces are 100 resampled points.** At 200 m cells, 10.2% of Copenhagen runs have points
+spaced wider than a cell (`d4`), so some crossed cells are missed.
+
+**Cells carry no order or distance.** Only 200 m and 500 m cells and a fixed list of scoring
+rules were benchmarked.
 
 **The sample is ~92% male**, so it cannot support conclusions about women runners.

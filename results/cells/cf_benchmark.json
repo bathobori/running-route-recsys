@@ -1,0 +1,1165 @@
+{
+  "generated_utc": "2026-12-30 19:45:45",
+  "generated_by": "src/12_cells_benchmark.py",
+  "direction": "cells",
+  "route_definition": {
+    "item": "whole route (start cell, end cell, distance bucket)",
+    "cell_m": 1000,
+    "distance_bucket_km": 1.0
+  },
+  "item_definitions": [
+    {
+      "item": "grid cell crossed by the trace (unordered, once per run)",
+      "cell_m": 200,
+      "points_per_trace": 100
+    },
+    {
+      "item": "grid cell crossed by the trace (unordered, once per run)",
+      "cell_m": 500,
+      "points_per_trace": 100
+    }
+  ],
+  "k": 10,
+  "markets": {
+    "Copenhagen city label": {
+      "users": 61,
+      "routes": 356,
+      "test_cases": 61,
+      "ceiling_HR_train_profiles": 0.6721,
+      "whole_route": {
+        "Random": {
+          "HR@10": 0.0164,
+          "NDCG@10": 0.0164
+        },
+        "MostPopular": {
+          "HR@10": 0.377,
+          "NDCG@10": 0.2177
+        },
+        "ItemKNN": {
+          "HR@10": 0.0328,
+          "NDCG@10": 0.0185
+        },
+        "ALS": {
+          "HR@10": 0.1148,
+          "NDCG@10": 0.0443
+        },
+        "BPR": {
+          "HR@10": 0.3443,
+          "NDCG@10": 0.1993
+        },
+        "SVD": {
+          "HR@10": 0.082,
+          "NDCG@10": 0.0305
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 2076,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0656,
+                "NDCG@10": 0.0234,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.1967
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.082,
+                "NDCG@10": 0.0485,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.1639
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0071,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0216,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0058,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0656,
+                "NDCG@10": 0.0234,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.1967
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0472,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4098,
+                  -0.1475
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0113,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0227,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0492,
+                "NDCG@10": 0.0153,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.459,
+                  -0.1967
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.082,
+                "NDCG@10": 0.0322,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.1803
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1475,
+                "NDCG@10": 0.0794,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3934,
+                  -0.0656
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.1148,
+                "NDCG@10": 0.0468,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.0984
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0522,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0442,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.082,
+                "NDCG@10": 0.0289,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.1803
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1967,
+                "NDCG@10": 0.0927,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3443,
+                  -0.0164
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.1148,
+                "NDCG@10": 0.0473,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.0984
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0519,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0521,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 595,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0492,
+                "NDCG@10": 0.0261,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.459,
+                  -0.1967
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0151,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0151,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0164,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0151,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0216,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0047,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0328,
+                "NDCG@10": 0.0211,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4754,
+                  -0.2131
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.0492,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0984,
+                "NDCG@10": 0.045,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4426,
+                  -0.1148
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0049,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0164,
+                "NDCG@10": 0.0164,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4918,
+                  -0.2295
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.1148,
+                "NDCG@10": 0.0505,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.0984
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.5082,
+                  -0.2623
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.1148,
+                "NDCG@10": 0.0507,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.4262,
+                  -0.0984
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Copenhagen 10 km radius": {
+      "users": 92,
+      "routes": 1468,
+      "test_cases": 92,
+      "ceiling_HR_train_profiles": 0.5652,
+      "whole_route": {
+        "Random": {
+          "HR@10": 0.0326,
+          "NDCG@10": 0.0182
+        },
+        "MostPopular": {
+          "HR@10": 0.2391,
+          "NDCG@10": 0.1653
+        },
+        "ItemKNN": {
+          "HR@10": 0.0543,
+          "NDCG@10": 0.0289
+        },
+        "ALS": {
+          "HR@10": 0.087,
+          "NDCG@10": 0.0491
+        },
+        "BPR": {
+          "HR@10": 0.2391,
+          "NDCG@10": 0.1523
+        },
+        "SVD": {
+          "HR@10": 0.087,
+          "NDCG@10": 0.0482
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 5446,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0435,
+                "NDCG@10": 0.0145,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.1196
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.0103,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1304
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0034,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.0105,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1304
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0047,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0435,
+                "NDCG@10": 0.0145,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.1196
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.01,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1304
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0034,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.0101,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1304
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0054,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.0435,
+                "NDCG@10": 0.0145,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.1196
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1304,
+                "NDCG@10": 0.102,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2283,
+                  0.0109
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.087,
+                "NDCG@10": 0.0518,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2717,
+                  -0.0435
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0652,
+                "NDCG@10": 0.0296,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0761
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0978,
+                "NDCG@10": 0.0441,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2609,
+                  -0.0217
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.0435,
+                "NDCG@10": 0.0145,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.1196
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1304,
+                "NDCG@10": 0.0959,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2283,
+                  0.0109
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.087,
+                "NDCG@10": 0.0345,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2717,
+                  -0.0435
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0652,
+                "NDCG@10": 0.0288,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0761
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0978,
+                "NDCG@10": 0.039,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2609,
+                  -0.0217
+                ]
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 1484,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0326,
+                "NDCG@10": 0.0111,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3043,
+                  -0.1087
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0047,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.0071,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1196
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0109,
+                "NDCG@10": 0.0047,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1413
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0761,
+                "NDCG@10": 0.0491,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2717,
+                  -0.0543
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0761,
+                "NDCG@10": 0.0291,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0543
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0217,
+                "NDCG@10": 0.0091,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3152,
+                  -0.1304
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0761,
+                "NDCG@10": 0.0276,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0543
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3261,
+                  -0.1522
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0652,
+                "NDCG@10": 0.0455,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0652
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0761,
+                "NDCG@10": 0.0276,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2826,
+                  -0.0543
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0326,
+                "NDCG@10": 0.0125,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3043,
+                  -0.1087
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0435,
+                "NDCG@10": 0.0186,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.3043,
+                  -0.0978
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "Copenhagen 20 km radius": {
+      "users": 104,
+      "routes": 2198,
+      "test_cases": 104,
+      "ceiling_HR_train_profiles": 0.4423,
+      "whole_route": {
+        "Random": {
+          "HR@10": 0.0096,
+          "NDCG@10": 0.0096
+        },
+        "MostPopular": {
+          "HR@10": 0.1442,
+          "NDCG@10": 0.0929
+        },
+        "ItemKNN": {
+          "HR@10": 0.0192,
+          "NDCG@10": 0.0089
+        },
+        "ALS": {
+          "HR@10": 0.0769,
+          "NDCG@10": 0.054
+        },
+        "BPR": {
+          "HR@10": 0.1635,
+          "NDCG@10": 0.0901
+        },
+        "SVD": {
+          "HR@10": 0.0865,
+          "NDCG@10": 0.0594
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 9575,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0096,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0577
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0096,
+                "NDCG@10": 0.0032,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2019,
+                  -0.0769
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0089,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0481
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0091,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0481
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0096,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0577
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0096,
+                "NDCG@10": 0.0032,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2019,
+                  -0.0769
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.009,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0481
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0096,
+                "NDCG@10": 0.0032,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2115,
+                  -0.0673
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.009,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0481
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0096,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0577
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.2308,
+                "NDCG@10": 0.1547,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.0288,
+                  0.1925
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.1058,
+                "NDCG@10": 0.0437,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.125,
+                  0.0481
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0769,
+                "NDCG@10": 0.0345,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1538,
+                  0.0192
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0962,
+                "NDCG@10": 0.0389,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1346,
+                  0.0385
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.0288,
+                "NDCG@10": 0.0096,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1827,
+                  -0.0577
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.2308,
+                "NDCG@10": 0.1551,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.0288,
+                  0.1925
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.1058,
+                "NDCG@10": 0.0404,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.125,
+                  0.0481
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0769,
+                "NDCG@10": 0.0332,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1538,
+                  0.0192
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.1058,
+                "NDCG@10": 0.0457,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.125,
+                  0.0481
+                ]
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 2346,
+          "variants": {
+            "train / plain": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0096,
+                "NDCG@10": 0.0032,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2115,
+                  -0.0673
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              }
+            },
+            "train / idf": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0096,
+                "NDCG@10": 0.0029,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2115,
+                  -0.0673
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              }
+            },
+            "catalogue / plain": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1538,
+                "NDCG@10": 0.0907,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.0962,
+                  0.1154
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0769,
+                "NDCG@10": 0.0299,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1538,
+                  0.0192
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0385,
+                "NDCG@10": 0.0229,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1923,
+                  -0.0288
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0673,
+                "NDCG@10": 0.0287,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1635,
+                  0.0096
+                ]
+              }
+            },
+            "catalogue / idf": {
+              "MostPopular": {
+                "HR@10": 0.0,
+                "NDCG@10": 0.0,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.2118,
+                  -0.0769
+                ]
+              },
+              "ItemKNN": {
+                "HR@10": 0.1442,
+                "NDCG@10": 0.0941,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1058,
+                  0.1058
+                ]
+              },
+              "ALS": {
+                "HR@10": 0.0769,
+                "NDCG@10": 0.0346,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1538,
+                  0.0192
+                ]
+              },
+              "BPR": {
+                "HR@10": 0.0385,
+                "NDCG@10": 0.0234,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1923,
+                  -0.0288
+                ]
+              },
+              "SVD": {
+                "HR@10": 0.0673,
+                "NDCG@10": 0.0291,
+                "HR_minus_whole_route_MostPopular_95ci": [
+                  -0.1635,
+                  0.0096
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

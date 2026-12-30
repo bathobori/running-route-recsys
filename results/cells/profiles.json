@@ -1,0 +1,98 @@
+{
+  "generated_utc": "2026-12-30 18:48:04",
+  "generated_by": "src/11_cells_profiles.py",
+  "whole_route_definition": {
+    "item": "whole route (start cell, end cell, distance bucket)",
+    "cell_m": 1000,
+    "distance_bucket_km": 1.0
+  },
+  "default_cell_m": 200,
+  "markets": {
+    "Copenhagen city label": {
+      "workouts": 1158,
+      "users": 89,
+      "whole_route_coverage_pct": 58.9,
+      "by_cell_m": {
+        "100": {
+          "cells": 4731,
+          "median_cells_per_run": 41.0,
+          "pct_cells_2plus_users": 52.2,
+          "pct_interactions_on_shared_cells": 93.3,
+          "pct_runs_touching_shared_cell": 100.0,
+          "median_pct_of_run_cells_shared": 100.0,
+          "pct_runs_spacing_over_cell": 33.9
+        },
+        "200": {
+          "cells": 2114,
+          "median_cells_per_run": 21.0,
+          "pct_cells_2plus_users": 54.8,
+          "pct_interactions_on_shared_cells": 94.9,
+          "pct_runs_touching_shared_cell": 100.0,
+          "median_pct_of_run_cells_shared": 100.0,
+          "pct_runs_spacing_over_cell": 10.2
+        },
+        "500": {
+          "cells": 597,
+          "median_cells_per_run": 8.0,
+          "pct_cells_2plus_users": 60.3,
+          "pct_interactions_on_shared_cells": 96.9,
+          "pct_runs_touching_shared_cell": 100.0,
+          "median_pct_of_run_cells_shared": 100.0,
+          "pct_runs_spacing_over_cell": 0.0
+        },
+        "1000": {
+          "cells": 219,
+          "median_cells_per_run": 4.0,
+          "pct_cells_2plus_users": 61.2,
+          "pct_interactions_on_shared_cells": 97.9,
+          "pct_runs_touching_shared_cell": 100.0,
+          "median_pct_of_run_cells_shared": 100.0,
+          "pct_runs_spacing_over_cell": 0.0
+        }
+      }
+    },
+    "all data": {
+      "workouts": 108853,
+      "users": 854,
+      "whole_route_coverage_pct": 8.7,
+      "by_cell_m": {
+        "100": {
+          "cells": 1044617,
+          "median_cells_per_run": 56.0,
+          "pct_cells_2plus_users": 11.9,
+          "pct_interactions_on_shared_cells": 30.6,
+          "pct_runs_touching_shared_cell": 48.6,
+          "median_pct_of_run_cells_shared": 0.0,
+          "pct_runs_spacing_over_cell": 44.0
+        },
+        "200": {
+          "cells": 557980,
+          "median_cells_per_run": 30.0,
+          "pct_cells_2plus_users": 13.2,
+          "pct_interactions_on_shared_cells": 34.2,
+          "pct_runs_touching_shared_cell": 49.5,
+          "median_pct_of_run_cells_shared": 0.0,
+          "pct_runs_spacing_over_cell": 8.5
+        },
+        "500": {
+          "cells": 206950,
+          "median_cells_per_run": 12.0,
+          "pct_cells_2plus_users": 14.5,
+          "pct_interactions_on_shared_cells": 38.6,
+          "pct_runs_touching_shared_cell": 51.4,
+          "median_pct_of_run_cells_shared": 8.7,
+          "pct_runs_spacing_over_cell": 0.3
+        },
+        "1000": {
+          "cells": 90442,
+          "median_cells_per_run": 6.0,
+          "pct_cells_2plus_users": 15.5,
+          "pct_interactions_on_shared_cells": 42.1,
+          "pct_runs_touching_shared_cell": 53.9,
+          "median_pct_of_run_cells_shared": 25.0,
+          "pct_runs_spacing_over_cell": 0.0
+        }
+      }
+    }
+  }
+}

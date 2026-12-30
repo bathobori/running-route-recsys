@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-12-30 18:48:01",
+  "generated_by": "src/10_cells_loops.py",
+  "all": {
+    "workouts": 108853,
+    "median_start_end_gap_m": 65.7,
+    "pct_gap_within_100m": 58.8,
+    "pct_gap_within_200m": 70.7,
+    "pct_gap_within_500m": 80.8,
+    "pct_gap_within_10pct_of_distance": 82.9
+  },
+  "copenhagen": {
+    "workouts": 1158,
+    "median_start_end_gap_m": 94.1,
+    "pct_gap_within_100m": 51.5,
+    "pct_gap_within_200m": 66.8,
+    "pct_gap_within_500m": 76.9,
+    "pct_gap_within_10pct_of_distance": 76.1
+  }
+}
