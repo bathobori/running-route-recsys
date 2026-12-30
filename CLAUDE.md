@@ -20,7 +20,7 @@ it is obvious which direction produced what.
 | Direction | Branch | Scripts | Results | Figures | State |
 |---|---|---|---|---|---|
 | whole route | `main` | `00–09` | `results/baseline/` | `a` `b` `c` | **done, measured** |
-| bag of cells | `bag-of-coordinates` | `10–19` | `results/cells/` | `d` | coverage measured, no benchmark yet |
+| bag of cells | `bag-of-coordinates` | `10–19` | `results/cells/` | `d` | coverage and benchmark measured, no figures yet |
 | OSM segments | `segments` | `20–29` | `results/segments/` | `e` | not started |
 | LTN / neurosymbolic | — | `30–39` | `results/ltn/` | `f` | scope only, needs segments first |
 | comparison of all | `main` | `90–99` | `results/comparison.json` | `z` | after two directions exist |

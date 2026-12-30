@@ -1,0 +1,6349 @@
+{
+  "generated_utc": "2026-12-30 19:54:59",
+  "generated_by": "src/13_cells_scoring.py",
+  "direction": "cells",
+  "rules": [
+    "mean",
+    "sum",
+    "cosine",
+    "popularity",
+    "mean+dist",
+    "cosine+dist"
+  ],
+  "distance_tolerance": 0.25,
+  "markets": {
+    "Copenhagen city label": {
+      "users": 61,
+      "routes": 356,
+      "test_cases": 61,
+      "median_candidates_after_filter": 68.0,
+      "test_routes_passing_filter": 13,
+      "whole_route": {
+        "unfiltered": {
+          "best": "MostPopular",
+          "models": {
+            "Random": {
+              "HR@10": 0.0164,
+              "NDCG@10": 0.0164
+            },
+            "MostPopular": {
+              "HR@10": 0.377,
+              "NDCG@10": 0.2177
+            },
+            "ItemKNN": {
+              "HR@10": 0.0328,
+              "NDCG@10": 0.0185
+            },
+            "ALS": {
+              "HR@10": 0.1148,
+              "NDCG@10": 0.0443
+            },
+            "BPR": {
+              "HR@10": 0.3443,
+              "NDCG@10": 0.1993
+            },
+            "SVD": {
+              "HR@10": 0.082,
+              "NDCG@10": 0.0305
+            }
+          }
+        },
+        "dist": {
+          "best": "Random",
+          "models": {
+            "Random": {
+              "HR@10": 0.082,
+              "NDCG@10": 0.0395
+            },
+            "MostPopular": {
+              "HR@10": 0.0492,
+              "NDCG@10": 0.0326
+            },
+            "ItemKNN": {
+              "HR@10": 0.0328,
+              "NDCG@10": 0.0104
+            },
+            "ALS": {
+              "HR@10": 0.0492,
+              "NDCG@10": 0.0221
+            },
+            "BPR": {
+              "HR@10": 0.0328,
+              "NDCG@10": 0.0328
+            },
+            "SVD": {
+              "HR@10": 0.0492,
+              "NDCG@10": 0.0319
+            }
+          }
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 2076,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0234,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.1967
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0485,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.1639
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0071,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0216,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0058,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.0896,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2299,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0629,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0718,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3607,
+                    -0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.069,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.082
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0718,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3607,
+                    -0.0656
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.1402,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0164
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0865,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0792,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0805,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.077,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.1976,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.377,
+                  "NDCG@10": 0.2109,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2079,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1983,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2065,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0169,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0178,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0215,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0287,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0215,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.041,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0289,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0256,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0207,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0235,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0234,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.1967
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0472,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4098,
+                    -0.1475
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0113,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0227,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0153,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.459,
+                    -0.1967
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.0927,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2299,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0666,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3607,
+                    -0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0483,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.377,
+                    -0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0666,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3607,
+                    -0.0656
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.1537,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0956,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    -0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0824,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0991,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    -0.0492
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0869,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0492
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2007,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.1981,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.194,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.1986,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.1979,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0154,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0167,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0215,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0246,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0214,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0431,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.027,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0269,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0338,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0271,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0322,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.1803
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1475,
+                  "NDCG@10": 0.0794,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3934,
+                    -0.0656
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0468,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0522,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0442,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.0997,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0741,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0164
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1262,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0754,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1257,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.1455,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1967,
+                    0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0904,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1406,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2295,
+                    0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2459,
+                  "NDCG@10": 0.103,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2951,
+                    0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.1365,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2463,
+                    0.0492
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2459,
+                  "NDCG@10": 0.1717,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2295,
+                    -0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.377,
+                  "NDCG@10": 0.2084,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.211,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.2011,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2122,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0225,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0483,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1311
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0415,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.1148
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1475,
+                  "NDCG@10": 0.0569,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.1475
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0352,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0656,
+                    0.0984
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0649,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.1148
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1475,
+                  "NDCG@10": 0.0689,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0164,
+                    0.1311
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0705,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1311
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1475,
+                  "NDCG@10": 0.062,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.1475
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0702,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1311
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0289,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.1803
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0927,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.0164
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0473,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0519,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0521,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.103,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1223,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0629,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.0492
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1232,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0943,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.082
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0757,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0656
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.1381,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2459,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.1513,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1803,
+                    0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.1356,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2459,
+                    0.0492
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1734,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1967,
+                    -0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1839,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1475,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2013,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1892,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1475,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2004,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0656
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0118,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0399,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0337,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0656,
+                    0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0471,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.033,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0656,
+                    0.0984
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0584,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.082
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.059,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.1148
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0575,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1311
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1475,
+                  "NDCG@10": 0.077,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.1475
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0573,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0164,
+                    0.1311
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 595,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0261,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.459,
+                    -0.1967
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0151,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0151,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.0923,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2299,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0706,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0681,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.082
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0771,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2951,
+                    -0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0681,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.082
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.12,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0164
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1803,
+                  "NDCG@10": 0.0758,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0849,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.1042,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0849,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0492
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.377,
+                  "NDCG@10": 0.2139,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.3934,
+                  "NDCG@10": 0.2176,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0656
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2081,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1939,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2081,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.017,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0174,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0249,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0236,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0249,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0267,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0266,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.039,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0292,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0492
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.039,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0492
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0164,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0151,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0216,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2459,
+                  "NDCG@10": 0.0796,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2459,
+                    -0.0164
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0579,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.377,
+                    -0.1148
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0744,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2951,
+                    -0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.0579,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.377,
+                    -0.1148
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.125,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1803,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.0782,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.1017,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.1247,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1967,
+                  "NDCG@10": 0.1017,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    -0.0492
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.18,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1803,
+                    -0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.377,
+                  "NDCG@10": 0.1979,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1801,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.2019,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1801,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.017,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0167,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0164
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0214,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0235,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0164,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.041,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0204,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0328
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0293,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.043,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0293,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0492
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0047,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0211,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4754,
+                    -0.2131
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0492,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.045,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4426,
+                    -0.1148
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.1024,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0746,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    -0.0164
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1076,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2459,
+                  "NDCG@10": 0.0886,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2623,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.1076,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    0.0492
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.12,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.0164
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0979,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2951,
+                    -0.0328
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.1469,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.1475
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.0808,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2951,
+                    -0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.1433,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2131,
+                    0.1148
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2623,
+                  "NDCG@10": 0.175,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1967,
+                    -0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.4098,
+                  "NDCG@10": 0.2128,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.2008,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.3115,
+                  "NDCG@10": 0.1913,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    -0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.3279,
+                  "NDCG@10": 0.2008,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0383,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0334,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0356,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0334,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.038,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0494,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0691,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0984,
+                  "NDCG@10": 0.0486,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.0984
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0691,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0049,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0164,
+                  "NDCG@10": 0.0164,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4918,
+                    -0.2295
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0505,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0507,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.4262,
+                    -0.0984
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.2787,
+                  "NDCG@10": 0.0902,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2295,
+                    0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.5082,
+                    -0.2623
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2295,
+                  "NDCG@10": 0.1041,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    0.0164
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2295,
+                  "NDCG@10": 0.0841,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2787,
+                    -0.0164
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2295,
+                  "NDCG@10": 0.102,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3115,
+                    0.0164
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1311,
+                  "NDCG@10": 0.068,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3934,
+                    -0.1148
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1639,
+                  "NDCG@10": 0.0631,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3443,
+                    -0.082
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.1241,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2295,
+                  "NDCG@10": 0.1001,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2623,
+                    -0.0328
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2131,
+                  "NDCG@10": 0.1241,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3279,
+                    0.0
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2459,
+                  "NDCG@10": 0.1691,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2295,
+                    -0.0492
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.3443,
+                  "NDCG@10": 0.185,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.1804,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1639,
+                    -0.0164
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.1842,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1639,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2951,
+                  "NDCG@10": 0.1804,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1639,
+                    -0.0164
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0328,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1311,
+                    0.0328
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0492,
+                  "NDCG@10": 0.0229,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1148,
+                    0.0492
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0302,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0984,
+                    0.0656
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0656,
+                  "NDCG@10": 0.0255,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.0492
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.082,
+                  "NDCG@10": 0.0456,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.082,
+                    0.082
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0453,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.052,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.0606,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0492,
+                    0.1148
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1148,
+                  "NDCG@10": 0.052,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0328,
+                    0.0984
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Copenhagen 10 km radius": {
+      "users": 92,
+      "routes": 1468,
+      "test_cases": 92,
+      "median_candidates_after_filter": 299.5,
+      "test_routes_passing_filter": 26,
+      "whole_route": {
+        "unfiltered": {
+          "best": "MostPopular",
+          "models": {
+            "Random": {
+              "HR@10": 0.0326,
+              "NDCG@10": 0.0182
+            },
+            "MostPopular": {
+              "HR@10": 0.2391,
+              "NDCG@10": 0.1653
+            },
+            "ItemKNN": {
+              "HR@10": 0.0543,
+              "NDCG@10": 0.0289
+            },
+            "ALS": {
+              "HR@10": 0.087,
+              "NDCG@10": 0.0491
+            },
+            "BPR": {
+              "HR@10": 0.2391,
+              "NDCG@10": 0.1523
+            },
+            "SVD": {
+              "HR@10": 0.087,
+              "NDCG@10": 0.0482
+            }
+          }
+        },
+        "dist": {
+          "best": "ItemKNN",
+          "models": {
+            "Random": {
+              "HR@10": 0.0217,
+              "NDCG@10": 0.0163
+            },
+            "MostPopular": {
+              "HR@10": 0.0435,
+              "NDCG@10": 0.0319
+            },
+            "ItemKNN": {
+              "HR@10": 0.0435,
+              "NDCG@10": 0.0333
+            },
+            "ALS": {
+              "HR@10": 0.0109,
+              "NDCG@10": 0.0054
+            },
+            "BPR": {
+              "HR@10": 0.0326,
+              "NDCG@10": 0.0286
+            },
+            "SVD": {
+              "HR@10": 0.0109,
+              "NDCG@10": 0.0047
+            }
+          }
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 5446,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.1196
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0103,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1304
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0034,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0105,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1304
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0047,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0651,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0559,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0504,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0467,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0504,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0435
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0791,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0633,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0476,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2391,
+                    -0.0761
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0599,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.0652
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0472,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2391,
+                    -0.0761
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.1429,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1529,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1467,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1505,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1476,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0224,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0208,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0137,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0159,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0101,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0652,
+                    0.0217
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0365,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0264,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0246,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.034,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0246,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.1196
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.01,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1304
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0034,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0101,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1304
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0054,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0758,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0109,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0357,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2391,
+                    -0.0761
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0405,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.25,
+                    -0.0761
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0357,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2391,
+                    -0.0761
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0771,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1196,
+                    -0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0558,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0475,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2174,
+                    -0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0537,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.0652
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0438,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.0652
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.1441,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1555,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1405,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1525,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1434,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0251,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0652
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0201,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0137,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0173,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0101,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0652,
+                    0.0217
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.034,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0322,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0317,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0314,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0319,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.1196
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.102,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    0.0109
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0518,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2717,
+                    -0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0296,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0761
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0441,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2609,
+                    -0.0217
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0649,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0678,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.163,
+                    -0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0662,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0645,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0326
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0717,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0326
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0791,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0692,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1522,
+                  "NDCG@10": 0.0844,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    0.0109
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0695,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0326
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0803,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    0.0
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.1429,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1559,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1458,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1495,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.147,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0258,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0672,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0109,
+                    0.1304
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0442,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0264,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0407,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0761
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0399,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0652
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0518,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.1087
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0459,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0525,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0978
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0459,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.1196
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0959,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    0.0109
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0345,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2717,
+                    -0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0288,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0761
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.039,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2609,
+                    -0.0217
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0758,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0066,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1196
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0466,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.0652
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0414,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.25,
+                    -0.0652
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0978,
+                  "NDCG@10": 0.0466,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.0652
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0771,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1196,
+                    -0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.058,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1848,
+                  "NDCG@10": 0.0771,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.163,
+                    0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1522,
+                  "NDCG@10": 0.0707,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    0.0109
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0717,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.163,
+                    0.0326
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.1441,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2609,
+                  "NDCG@10": 0.1587,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0761
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1413,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1485,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1404,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0274,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0652
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0689,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0217,
+                    0.1413
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0467,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0109,
+                    0.1087
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0277,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0404,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0761
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0387,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0652
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0633,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0109,
+                    0.1304
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0544,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0109,
+                    0.0978
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0523,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0978
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0544,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0109,
+                    0.0978
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 1484,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0111,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3043,
+                    -0.1087
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0047,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0596,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0405,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0449,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0636,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0449,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0543
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0615,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0787,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0541,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2174,
+                    -0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0733,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0538,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2174,
+                    -0.0435
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.1471,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2609,
+                  "NDCG@10": 0.1595,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1413,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1514,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1413,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0187,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0236,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.012,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0163,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.012,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0272,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0652,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0217,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0652,
+                    0.0217
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0277,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0295,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0279,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0071,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1196
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0047,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0257,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.087
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0109,
+                  "NDCG@10": 0.0109,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1413
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0511,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.057,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0511,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0543
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0611,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0604,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0494,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2174,
+                    -0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.0679,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0486,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2174,
+                    -0.0435
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1472,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2717,
+                  "NDCG@10": 0.161,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0761
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1422,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.147,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1422,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0212,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0251,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0122,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0162,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0122,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0286,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0294,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0238,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0254,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0238,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0491,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2717,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0291,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0217,
+                  "NDCG@10": 0.0091,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3152,
+                    -0.1304
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0276,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0543
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0591,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1196,
+                  "NDCG@10": 0.039,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    -0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0488,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    -0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0628,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0488,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    -0.0326
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0615,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0889,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0957,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    0.0217
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0823,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    -0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1522,
+                  "NDCG@10": 0.0912,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    0.0109
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2283,
+                  "NDCG@10": 0.145,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2609,
+                  "NDCG@10": 0.159,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1441,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1516,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1441,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0543
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.024,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0427,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0155,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0126,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0217
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0186,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0435
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0272,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0652,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0304,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0543
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0322,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0274,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0435
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0322,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0455,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0652
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0276,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2826,
+                    -0.0543
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0125,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3043,
+                    -0.1087
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0186,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3043,
+                    -0.0978
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.087,
+                  "NDCG@10": 0.0255,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2283,
+                    -0.087
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.3261,
+                    -0.1522
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0595,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1087,
+                  "NDCG@10": 0.0517,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2065,
+                    -0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0594,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1957,
+                    -0.0326
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.1739,
+                  "NDCG@10": 0.0599,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1304,
+                    -0.0109
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1413,
+                  "NDCG@10": 0.0575,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1739,
+                    -0.0326
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0731,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    0.0217
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1304,
+                  "NDCG@10": 0.0681,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    -0.0326
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.163,
+                  "NDCG@10": 0.0738,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1848,
+                    0.0217
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.2391,
+                  "NDCG@10": 0.1472,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2717,
+                  "NDCG@10": 0.1605,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0761
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1422,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.1503,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0543
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.25,
+                  "NDCG@10": 0.142,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0326,
+                  "NDCG@10": 0.0196,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0543,
+                    0.0326
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0389,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0435,
+                  "NDCG@10": 0.0162,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0326
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0197,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0326,
+                    0.0652
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0193,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0435
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0543,
+                  "NDCG@10": 0.0317,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0435,
+                    0.0652
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0418,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0375,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0652
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0761,
+                  "NDCG@10": 0.0394,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.087
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0652,
+                  "NDCG@10": 0.0375,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0217,
+                    0.0652
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Copenhagen 20 km radius": {
+      "users": 104,
+      "routes": 2198,
+      "test_cases": 104,
+      "median_candidates_after_filter": 483.0,
+      "test_routes_passing_filter": 32,
+      "whole_route": {
+        "unfiltered": {
+          "best": "BPR",
+          "models": {
+            "Random": {
+              "HR@10": 0.0096,
+              "NDCG@10": 0.0096
+            },
+            "MostPopular": {
+              "HR@10": 0.1442,
+              "NDCG@10": 0.0929
+            },
+            "ItemKNN": {
+              "HR@10": 0.0192,
+              "NDCG@10": 0.0089
+            },
+            "ALS": {
+              "HR@10": 0.0769,
+              "NDCG@10": 0.054
+            },
+            "BPR": {
+              "HR@10": 0.1635,
+              "NDCG@10": 0.0902
+            },
+            "SVD": {
+              "HR@10": 0.0865,
+              "NDCG@10": 0.0594
+            }
+          }
+        },
+        "dist": {
+          "best": "BPR",
+          "models": {
+            "Random": {
+              "HR@10": 0.0,
+              "NDCG@10": 0.0
+            },
+            "MostPopular": {
+              "HR@10": 0.0192,
+              "NDCG@10": 0.0093
+            },
+            "ItemKNN": {
+              "HR@10": 0.0096,
+              "NDCG@10": 0.0032
+            },
+            "ALS": {
+              "HR@10": 0.0096,
+              "NDCG@10": 0.0041
+            },
+            "BPR": {
+              "HR@10": 0.0192,
+              "NDCG@10": 0.0102
+            },
+            "SVD": {
+              "HR@10": 0.0096,
+              "NDCG@10": 0.0041
+            }
+          }
+        }
+      },
+      "by_cell_m": {
+        "200": {
+          "cells": 9575,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0096,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0769
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0032,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2212,
+                    -0.0865
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0089,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0673
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0091,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0673
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0433,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0274,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.026,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0255,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0192
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.026,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0192
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0451,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    -0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0293,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1731,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0206,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0481
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0191,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0577
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0206,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0481
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0867,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0769,
+                    -0.0096
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0871,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0944,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0962,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0942,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0068,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0113,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0074,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0066,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0074,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0192,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0198,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0198,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.024,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0198,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0096,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0769
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0032,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2212,
+                    -0.0865
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.009,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0673
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0032,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2308,
+                    -0.0865
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.009,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0673
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0397,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    -0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0192,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2212,
+                    -0.0673
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0292,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1923,
+                    -0.0385
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0486,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0335,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.027,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0243,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.027,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0288
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0895,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.09,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0938,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1731,
+                  "NDCG@10": 0.1047,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0966,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0385,
+                    0.0385
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0092,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0124,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0074,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0072,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0074,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0157,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0253,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0253,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0253,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0253,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0096,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0769
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2308,
+                  "NDCG@10": 0.1547,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.1827
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.0437,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0345,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0389,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    0.0192
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0431,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0723,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.0577,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.043,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    0.0192
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0609,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0451,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    -0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0809,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0577
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.0492,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.0546,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    0.0385
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.0493,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    0.0288
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0865,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0769,
+                    -0.0096
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0877,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0577,
+                    0.0192
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0942,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0983,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0971,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0098,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0998,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0577,
+                    0.1827
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0442,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0385,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0962
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0429,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0227,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0513,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0288,
+                    0.1346
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0475,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0407,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0476,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0096,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0769
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.2308,
+                  "NDCG@10": 0.1551,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.1827
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.0404,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0332,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1058,
+                  "NDCG@10": 0.0457,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    0.0385
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0397,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    -0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0572,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1829,
+                    -0.0096
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.074,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0464,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    0.0096
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.0779,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0486,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0773,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1058,
+                    0.0673
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0608,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0577
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0623,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0769
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0608,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0577
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0867,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0769,
+                    -0.0096
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0948,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0577,
+                    0.0192
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0978,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0481
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1731,
+                  "NDCG@10": 0.1039,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1731,
+                  "NDCG@10": 0.0988,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0481
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0111,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0959,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0577,
+                    0.1827
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0393,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0395,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0962
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0393,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0205,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0553,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0521,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0096,
+                    0.0962
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.037,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0096,
+                    0.0769
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0521,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0096,
+                    0.0962
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "500": {
+          "cells": 2346,
+          "variants": {
+            "train / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0032,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2308,
+                    -0.0769
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0334,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0148,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2019,
+                    -0.0577
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0309,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    -0.0096
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0192
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0428,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0392,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0201,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0481
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0305,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    -0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0201,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0481
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0897,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0901,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0918,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0958,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0932,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0065,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0161,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0058,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0028,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0028,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0144,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0126,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0176,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0207,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0174,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                }
+              }
+            },
+            "train / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0029,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2308,
+                    -0.0865
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.009,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2212,
+                    -0.0673
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0265,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0254,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0385
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0263,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    -0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0367,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0364,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1538,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.027,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1731,
+                    -0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0313,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    -0.0288
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0303,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0096
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.09,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0901,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0898,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1731,
+                  "NDCG@10": 0.0974,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0912,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0066,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.02,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0091,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0288
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0057,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0059,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0121,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0203,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.024,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0211,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.023,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0481
+                  ]
+                }
+              }
+            },
+            "catalogue / plain": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0907,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0962
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0299,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0229,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2115,
+                    -0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0287,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1829,
+                    -0.0096
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0329,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0299,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1923,
+                    -0.0481
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0603,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0397,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1442,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0594,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0396,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0822,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0678,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    0.0577
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0582,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1058,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.0562,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0385
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0897,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0673,
+                    0.0
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0901,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0916,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0929,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1538,
+                  "NDCG@10": 0.0931,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0192
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0122,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0611,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0404,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0096,
+                    0.0962
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0383,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0769
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0415,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0769
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0192,
+                  "NDCG@10": 0.0144,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0288,
+                    0.0288
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0223,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0673
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0343,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0244,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0,
+                    0.0673
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0388,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                }
+              }
+            },
+            "catalogue / idf": {
+              "mean": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0941,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    0.0865
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0346,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1827,
+                    0.0
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0234,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2115,
+                    -0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0673,
+                  "NDCG@10": 0.0291,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1829,
+                    -0.0096
+                  ]
+                }
+              },
+              "sum": {
+                "MostPopular": {
+                  "HR@10": 0.0,
+                  "NDCG@10": 0.0,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2404,
+                    -0.0962
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0385,
+                  "NDCG@10": 0.0248,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.2115,
+                    -0.0385
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.063,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0354,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1635,
+                    -0.0096
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1154,
+                  "NDCG@10": 0.0635,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0385
+                  ]
+                }
+              },
+              "cosine": {
+                "MostPopular": {
+                  "HR@10": 0.0962,
+                  "NDCG@10": 0.0367,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.125,
+                    -0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1346,
+                  "NDCG@10": 0.0721,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1058,
+                    0.0481
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.0638,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0673
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0536,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1154,
+                    0.0385
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0604,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.1346,
+                    0.0481
+                  ]
+                }
+              },
+              "popularity": {
+                "MostPopular": {
+                  "HR@10": 0.125,
+                  "NDCG@10": 0.0872,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0769,
+                    -0.0096
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.1442,
+                  "NDCG@10": 0.09,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0481,
+                    0.0
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.091,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0385,
+                    0.0385
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.1731,
+                  "NDCG@10": 0.0953,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.1635,
+                  "NDCG@10": 0.0927,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0385,
+                    0.0385
+                  ]
+                }
+              },
+              "mean+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0096,
+                  "NDCG@10": 0.0048,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0385,
+                    0.0192
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0609,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0415,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0096,
+                    0.0962
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0386,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0769
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0481,
+                  "NDCG@10": 0.0369,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0769
+                  ]
+                }
+              },
+              "cosine+dist": {
+                "MostPopular": {
+                  "HR@10": 0.0288,
+                  "NDCG@10": 0.0191,
+                  "HR_minus_best_whole_route_95ci": [
+                    -0.0192,
+                    0.0481
+                  ]
+                },
+                "ItemKNN": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.0321,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0096,
+                    0.0769
+                  ]
+                },
+                "ALS": {
+                  "HR@10": 0.0769,
+                  "NDCG@10": 0.0424,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1058
+                  ]
+                },
+                "BPR": {
+                  "HR@10": 0.0577,
+                  "NDCG@10": 0.028,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0096,
+                    0.0769
+                  ]
+                },
+                "SVD": {
+                  "HR@10": 0.0865,
+                  "NDCG@10": 0.0447,
+                  "HR_minus_best_whole_route_95ci": [
+                    0.0192,
+                    0.1154
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
